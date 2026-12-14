@@ -119,15 +119,15 @@ if os.path.exists(PRO):
 # privacy pages (short, factual)
 PRIV = {
  "sq": ("Privatësia", "Kthehu te faqja", "", [
-   "Kjo faqe nuk përdor cookies, analitikë ose reklama. Shkronjat ngarkohen nga vetë faqja.",
+   "Kjo faqe nuk vendos cookies të veta dhe nuk përdor analitikë ose reklama. Shkronjat ngarkohen nga vetë faqja.",
    "Kur shtypni WhatsApp, Viber, telefon ose email, hapet aplikacioni përkatës dhe mesazhi juaj shkon te ai shërbim.",
-   "Harta e Google ngarkohet vetëm kur shtypni “Shfaq hartën”. Atëherë Google merr vizitën tuaj.",
+   "Faqja shfaq një hartë Google. Kur ajo ngarkohet, Google merr vizitën tuaj.",
    "Formulari nuk dërgon asgjë vetë: ai hap emailin tuaj me tekstin e kërkesës.",
    "Përgjegjës: A.E.I shpk (Agrekal Balkan), Fier-Shegan, Shqipëri · aeishpk2003@yahoo.com · +355 68 20 78 005."]),
  "en": ("Privacy", "Back to the site", "../../", [
-   "This site uses no cookies, analytics or ads. Fonts are served by the site itself.",
+   "This site sets no cookies of its own and uses no analytics or ads. Fonts are served by the site itself.",
    "When you tap WhatsApp, Viber, phone or email, that app opens and your message goes to that service.",
-   "Google Maps loads only when you tap “Show map”. Google then receives your visit.",
+   "The page shows a Google map. When it loads, Google receives your visit.",
    "The form sends nothing by itself: it opens your email app with your request.",
    "Controller: A.E.I shpk (Agrekal Balkan), Fier-Shegan, Albania · aeishpk2003@yahoo.com · +355 68 20 78 005."]),
 }

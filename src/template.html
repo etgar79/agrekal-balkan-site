@@ -30,7 +30,7 @@
 .faq summary{cursor:pointer;font:700 20px/1.3 Archivo,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}.faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--gold-text);flex:none}.faq details[open] summary::after{content:"\2013"}
 .faq p{color:var(--muted);margin-top:8px;max-width:44em}
-.mapbox{aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:color-mix(in srgb,var(--primary) 70%,#000);display:grid;place-items:center;padding:18px;text-align:center}
+.mapbox{aspect-ratio:4/3;padding:0!important;border-radius:24px;overflow:hidden;background:color-mix(in srgb,var(--primary) 70%,#000);display:grid;place-items:center;padding:18px;text-align:center}
 .mapbox iframe{width:100%;height:100%;border:0;display:block}
 .mapbox .btn{background:var(--card);color:var(--foreground)}
 .mapbox small{display:block;margin-top:10px;font-size:13px;opacity:.85}
@@ -266,7 +266,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <p><span class="en">Our plant is on Rruga Pushimi i Shoferit, Fier-Shegan, near Lushnje. Talk to us directly about your application, samples and delivery.</span><span class="sq">Fabrika jonë ndodhet në Rrugën Pushimi i Shoferit, Fier-Shegan, pranë Lushnjës. Flisni direkt me ne për përdorimin, mostrat dhe dorëzimin.</span></p>
       <div class="acts"><a class="btn gold" href="https://maps.app.goo.gl/Q7Q9gG6rMYpfQ6FN9" rel="noopener"><span class="en">Get directions</span><span class="sq">Merr udhëzimet</span></a><a class="btn line" href="tel:+355682078005">+355 68 20 78 005</a></div>
     </div>
-    <div class="mapbox" id="map"><div><button class="btn" type="button" id="loadmap">{{T:Show map|Shfaq hartën}}</button><small>{{T:Loads Google Maps. Google receives your visit.|Ngarkon Google Maps. Google merr vizitën tuaj.}}</small></div></div>
+    <div class="mapbox" id="map"><iframe title="{{T:Map of the Agrekal Balkan plant|Harta e fabrikës Agrekal Balkan}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=A.E.I%20shpk%20Fier%20Shegan&ftid=0x13500729f0a666a1:0x4dfc20613d4f8165&z=15&output=embed"></iframe></div>
   </div>
 </div></section>
 
@@ -312,7 +312,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <script>
 
 (function(){var i=document.getElementById('handi'),b=document.getElementById('pausev');if(!i||!b)return;var a=i.getAttribute('src'),s=a.replace(/hand-anim\.webp.*/,'hand.webp');b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);i.src=on?s:a}})();
-document.getElementById('loadmap').onclick=function(){var m=document.getElementById('map');m.innerHTML='<iframe title="{{T:Map of the Agrekal Balkan plant|Harta e fabrikës Agrekal Balkan}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=A.E.I%20shpk%2C%20Fier%20Shegan%2C%20Albania&output=embed"></iframe>'};
 document.getElementById('rq').onsubmit=function(e){e.preventDefault();var f=new FormData(this);if(!f.get('name')){this.elements.name.focus();return}
 var L=["{{T:Request|Kërkesa}}: "+f.get('t'),"{{T:Name|Emri}}: "+f.get('name'),"{{T:Company|Kompania}}: "+f.get('company'),"Grade: "+f.get('grade'),"{{T:Volume|Vëllimi}} (m³): "+f.get('volume'),"{{T:Delivery place|Vendi i dorëzimit}}: "+f.get('place'),"",f.get('msg')];
 location.href='mailto:aeishpk2003@yahoo.com?subject='+encodeURIComponent('Agrekal Balkan · '+f.get('t')+' · '+f.get('name'))+'&body='+encodeURIComponent(L.join(String.fromCharCode(10)));document.getElementById('sent').style.display='block'};

@@ -94,7 +94,7 @@ table.spec{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
 .plant{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .addr{font-style:normal;margin:18px 0 26px;line-height:1.7}
 .addr b{color:var(--brown)}
-.mapbox{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--alt);border:1px solid var(--line);display:grid;place-items:center;padding:18px;text-align:center}
+.mapbox{aspect-ratio:4/3;padding:0!important;border-radius:6px;overflow:hidden;background:var(--alt);border:1px solid var(--line);display:grid;place-items:center;padding:18px;text-align:center}
 .mapbox iframe{width:100%;height:100%;border:0;display:block}
 .mapbox small{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
 @media (max-width:860px){.plant{grid-template-columns:minmax(0,1fr)}}
@@ -188,7 +188,7 @@ footer a{color:var(--dark-fg)}
     <p class="intro" style="margin-bottom:0">Flisni direkt me ne për përdorimin, mostrat dhe dorëzimin.</p>
     <address class="addr"><b>Agrekal Balkan · A.E.I shpk</b><br>Rruga Pushimi i Shoferit, Fier-Shegan<br>pranë Lushnjës, Shqipëri<br><a href="tel:+355682078005">+355 68 20 78 005</a> · <a href="mailto:aeishpk2003@yahoo.com">aeishpk2003@yahoo.com</a></address>
     <a class="btn line" href="https://maps.app.goo.gl/Q7Q9gG6rMYpfQ6FN9" rel="noopener">Merr udhëzimet</a></div>
-  <div class="mapbox" id="map"><div><button class="btn line" type="button" id="loadmap">Shfaq hartën</button><small>Ngarkon Google Maps. Google merr vizitën tuaj.</small></div></div>
+  <div class="mapbox" id="map"><iframe title="Harta e fabrikës Agrekal Balkan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=A.E.I%20shpk%20Fier%20Shegan&ftid=0x13500729f0a666a1:0x4dfc20613d4f8165&z=15&output=embed"></iframe></div>
 </div></section>
 <section class="sec alt faq" id="faq" aria-labelledby="fh"><div class="wrap">
   <h2 id="fh">Pyetje të shpeshta</h2>
@@ -231,7 +231,6 @@ footer a{color:var(--dark-fg)}
 <script>
 
 (function(){var i=document.getElementById('handi'),b=document.getElementById('pausev');if(!i||!b)return;var a=i.getAttribute('src'),s=a.replace(/hand-anim\.webp.*/,'hand.webp');b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);i.src=on?s:a}})();
-document.getElementById('loadmap').onclick=function(){var m=document.getElementById('map');m.innerHTML='<iframe title="Harta e fabrikës Agrekal Balkan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=A.E.I%20shpk%2C%20Fier%20Shegan%2C%20Albania&output=embed"></iframe>'};
 document.getElementById('rq').onsubmit=function(e){e.preventDefault();var f=new FormData(this);if(!f.get('name')){this.elements.name.focus();return}
 var L=["Kërkesa: "+f.get('t'),"Emri: "+f.get('name'),"Kompania: "+f.get('company'),"Grade: "+f.get('grade'),"Vëllimi (m³): "+f.get('volume'),"Vendi i dorëzimit: "+f.get('place'),"",f.get('msg')];
 location.href='mailto:aeishpk2003@yahoo.com?subject='+encodeURIComponent('Agrekal Balkan · '+f.get('t')+' · '+f.get('name'))+'&body='+encodeURIComponent(L.join(String.fromCharCode(10)));document.getElementById('sent').style.display='block'};
