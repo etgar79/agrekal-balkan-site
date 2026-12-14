@@ -68,7 +68,7 @@ nav.links a:hover{background:var(--secondary)}
 .lang button{border:0;background:none;color:inherit;font:600 14px Inter;min-height:36px;min-width:44px;border-radius:9999px;cursor:pointer}
 [lang=en] .lang [data-l=en],[lang=sq] .lang [data-l=sq]{background:var(--foreground);color:var(--background)}
 .call{width:44px;height:44px;border-radius:9999px;display:grid;place-items:center;background:var(--primary);color:var(--primary-fg)}
-@media (max-width:900px){nav.links{display:none}}
+@media (max-width:900px){header .wrap{flex-wrap:wrap;row-gap:0}nav.links{order:9;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;margin-inline:-8px;padding-bottom:6px}nav.links::-webkit-scrollbar{display:none}nav.links a{flex:none;white-space:nowrap;padding:8px 10px;font-size:15px}}
 
 /* hero */
 .hero{padding:36px 0 40px}
@@ -178,12 +178,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <a class="skip" href="#main">{{T:Skip to content|Kalo te përmbajtja}}</a>
 <header><div class="wrap">
   <a class="mark" href="#main"><img src="{{ROOT}}img/logo.webp" width="181" height="52" alt="Agrekal Balkan"></a>
-  <nav class="links" aria-label="Main">
-    <a href="#grades"><span class="en">Grades</span><span class="sq">Gradët</span></a>
-    <a href="#uses"><span class="en">Uses</span><span class="sq">Përdorimet</span></a>
-    <a href="#plant"><span class="en">Plant</span><span class="sq">Fabrika</span></a>
-    <a href="#contact"><span class="en">Contact</span><span class="sq">Kontakt</span></a>
-  </nav>
+  <nav class="links" aria-label="Main"><a href="#grades">{{T:Products|Produktet}}</a><a href="#field">{{T:Gallery|Galeria}}</a><a href="#uses">{{T:Applications|Përdorimet}}</a><a href="#plant">{{T:Plant|Fabrika}}</a><a href="#faq">{{T:FAQ|Pyetje}}</a><a href="#contact">{{T:Contact|Kontakt}}</a></nav>
   <nav class="lang" aria-label="{{T:Language|Gjuha}}"><a href="{{SQ_URL}}" hreflang="sq" lang="sq" {{CUR_SQ}}>SQ</a><a href="{{EN_URL}}" hreflang="en" lang="en" {{CUR_EN}}>EN</a></nav>
   <a class="call" href="tel:+355682078005" aria-label="{{T:Call +355 68 20 78 005|Telefononi +355 68 20 78 005}}"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
 </div></header>
