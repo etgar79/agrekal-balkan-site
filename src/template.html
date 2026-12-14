@@ -15,7 +15,7 @@
 .gal{padding-bottom:56px}
 .gal-head{display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;align-items:center;margin-bottom:28px}
 .gal-head p{color:var(--muted);max-width:30em;margin-top:10px;font-size:18px}
-.handclip{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--secondary)}
+.handclip{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--secondary)}
 .handclip video{width:100%;height:100%;object-fit:cover;display:block}
 .strip{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .strip:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
@@ -59,6 +59,7 @@ header .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 .mark{font:800 20px/1 Archivo,sans-serif;font-stretch:112%;text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:8px}
 .mark i{width:22px;height:22px;border-radius:7px;background:var(--gold);display:inline-block;box-shadow:inset 0 -6px 0 color-mix(in srgb,var(--gold) 60%,#7a4a08)}
 .mark b{font-weight:500;color:var(--muted)}
+.playv{position:absolute;inset:auto auto 14px 14px;min-height:44px;padding:0 18px;border:0;border-radius:9999px;background:var(--foreground);color:var(--background);font:600 15px Inter,sans-serif;cursor:pointer}
 .mark img{display:block;height:52px;width:auto}
 nav.links{display:flex;gap:2px}
 nav.links a{padding:10px 12px;border-radius:9999px;text-decoration:none;font-weight:500;font-size:15px}
@@ -227,7 +228,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </div></section>
 
 <section class="sec gal" id="field" aria-labelledby="gah"><div class="wrap gal-head">
-  <figure class="handclip"><video id="handv" src="{{ROOT}}img/hand.mp4" poster="{{ROOT}}img/hand.webp" muted loop playsinline preload="none" width="400" height="300" aria-label="{{T:A hand holding expanded vermiculite|Një dorë që mban vermikulit të zgjeruar}}"></video></figure>
+  <figure class="handclip"><video id="handv" src="{{ROOT}}img/hand.mp4" poster="{{ROOT}}img/hand.webp" muted autoplay loop playsinline preload="metadata" width="400" height="300" aria-label="{{T:A hand holding expanded vermiculite|Një dorë që mban vermikulit të zgjeruar}}"></video><button type="button" class="playv" id="playv" hidden>▶ <span class="en">Play</span><span class="sq">Luaj</span></button></figure>
   <div><h2 id="gah">{{T:In the nursery|Në fidanishte}}</h2>
   <p>{{T:Light granules that hold water and let roots breathe. This is how it looks in real seed trays.|Granula të lehta që mbajnë ujë dhe i lënë rrënjët të marrin frymë. Kështu duket në tabaka të vërteta farash.}}</p></div>
 </div>
@@ -309,7 +310,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <footer><div class="wrap"><span>© Agrekal Balkan · A.E.I shpk · Fier-Shegan, Albania</span><span class="en">Part of the Agrekal group</span><span class="sq">Pjesë e grupit Agrekal</span><a href="{{ROOT}}{{PRIV}}">{{T:Privacy|Privatësia}}</a></div></footer>
 <nav class="bar" aria-label="Quick actions"><a href="tel:+355682078005">☎ <span class="en">Call</span><span class="sq">Thirr</span></a><a href="https://wa.me/355682078005">WhatsApp</a><a href="viber://chat?number=%2B355682078005">Viber</a><a class="q" href="#contact"><span class="en">Quote</span><span class="sq">Ofertë</span></a></nav>
 <script>
-(function(){var v=document.getElementById('handv');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){v.preload='auto';v.play().catch(function(){})}else v.pause()})},{threshold:.4}).observe(v)})();
+(function(){var v=document.getElementById('handv'),b=document.getElementById('playv');if(!v)return;v.muted=true;
+function ask(){b.hidden=false}
+b.onclick=function(){b.hidden=true;v.play().catch(ask)};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();ask();return}
+new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var r=v.play();if(r)r.catch(ask)}else v.pause()})},{threshold:.25}).observe(v)})();
 document.getElementById('loadmap').onclick=function(){var m=document.getElementById('map');m.innerHTML='<iframe title="{{T:Map of the Agrekal Balkan plant|Harta e fabrikës Agrekal Balkan}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=A.E.I%20shpk%2C%20Fier%20Shegan%2C%20Albania&output=embed"></iframe>'};
 document.getElementById('rq').onsubmit=function(e){e.preventDefault();var f=new FormData(this);if(!f.get('name')){this.elements.name.focus();return}
 var L=["{{T:Request|Kërkesa}}: "+f.get('t'),"{{T:Name|Emri}}: "+f.get('name'),"{{T:Company|Kompania}}: "+f.get('company'),"Grade: "+f.get('grade'),"{{T:Volume|Vëllimi}} (m³): "+f.get('volume'),"{{T:Delivery place|Vendi i dorëzimit}}: "+f.get('place'),"",f.get('msg')];
