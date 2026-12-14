@@ -3,7 +3,7 @@
 
 Run:  python -X utf8 tools/build.py
 Output (repo root): index.html (Albanian), en/index.html (English), privatesia/, en/privacy/,
-404.html, a/ (redirect for the old preview link), sitemap.xml, robots.txt, llms.txt, favicon.svg.
+404.html, a/ (redirect for the old preview link), sitemap.xml, robots.txt, llms.txt.
 
 LAUNCH: when the real domain is live, set BASE to it and INDEXABLE = True, rebuild, push.
 """
@@ -40,7 +40,7 @@ def jsonld(lang):
     org = {
         "@context": "https://schema.org", "@type": ["LocalBusiness", "Organization"],
         "@id": BASE + "/#org", "name": "Agrekal Balkan", "legalName": "A.E.I shpk",
-        "url": BASE + "/", "telephone": PHONE, "email": EMAIL, "logo": BASE + "/favicon.svg",
+        "url": BASE + "/", "telephone": PHONE, "email": EMAIL, "logo": BASE + "/img/logo.png",
         "description": m["desc"],
         "address": {"@type": "PostalAddress", "streetAddress": "Rruga Pushimi i Shoferit",
                     "addressLocality": "Fier-Shegan", "addressRegion": "Fier", "addressCountry": "AL"},
@@ -62,7 +62,7 @@ def head(lang):
 <link rel="alternate" hreflang="sq" href="{BASE}/">
 <link rel="alternate" hreflang="en" href="{BASE}/en/">
 <link rel="alternate" hreflang="x-default" href="{BASE}/">
-<link rel="icon" href="{{{{ROOT}}}}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{{{ROOT}}}}favicon.png" type="image/png"><link rel="apple-touch-icon" href="{{{{ROOT}}}}apple-touch-icon.png">
 <link rel="preload" href="{{{{ROOT}}}}fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Agrekal Balkan">
 <meta property="og:title" content="{m['title']}"><meta property="og:description" content="{m['desc']}">
@@ -123,7 +123,7 @@ for lang, out in (("sq", "privatesia/index.html"), ("en", "en/privacy/index.html
     home = root + ("en/" if lang == "en" else "")
     body = "".join(f"<p>{p}</p>" for p in paras)
     write(out, f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{ROBOTS_META}
-<meta name="color-scheme" content="light"><title>{title} | Agrekal Balkan</title><link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light"><title>{title} | Agrekal Balkan</title><link rel="icon" href="{root}favicon.png" type="image/png">
 <style>@font-face{{font-family:Inter;font-weight:400 600;font-display:swap;src:url({root}fonts/inter-latin.woff2) format("woff2")}}body{{font:17px/1.7 Inter,system-ui,sans-serif;background:#F2F4EC;color:#141B16;margin:0;padding:40px 20px}}main{{max-width:680px;margin:auto}}h1{{font-size:34px;margin:0 0 18px}}a{{color:#067A5C;font-weight:600}}p{{margin:0 0 14px}}.skip{{position:absolute;left:-9999px}}.skip:focus{{left:12px;top:8px}}</style></head>
 <body><a class="skip" href="#m">{"Kalo te përmbajtja" if lang=="sq" else "Skip to content"}</a><main id="m"><h1>{title}</h1>{body}<p><a href="{home}">{back}</a></p></main></body></html>""")
 
@@ -131,7 +131,6 @@ write("404.html", f"""<!doctype html><html lang="sq"><head><meta charset="utf-8"
 <title>404 | Agrekal Balkan</title><style>body{{font:18px/1.6 system-ui,sans-serif;background:#F2F4EC;color:#141B16;display:grid;place-items:center;min-height:90vh;margin:0;padding:20px;text-align:center}}a{{color:#067A5C;font-weight:600}}</style></head>
 <body><main><h1>404</h1><p>Faqja nuk u gjet. · Page not found.</p><p><a href="{BASE}/">Agrekal Balkan</a></p></main></body></html>""")
 write("a/index.html", f"""<!doctype html><html lang="sq"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="{BASE}/"><title>Agrekal Balkan</title></head><body><a href="../">Agrekal Balkan</a></body></html>""")
-write("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="8" fill="#E3A33B"/><rect x="3" y="21" width="26" height="8" rx="4" fill="#B97A1E"/></svg>\n')
 write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url><loc>{BASE}/</loc><xhtml:link rel="alternate" hreflang="sq" href="{BASE}/"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}/en/"/></url>
