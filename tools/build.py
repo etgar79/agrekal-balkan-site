@@ -28,11 +28,11 @@ FAQ = {  # same facts as the visible FAQ (keep in sync with src/template.html)
     "sq": [("Çfarë është vermikuliti i zgjeruar?", "Një mineral natyror me shtresa. Ngrohja e shpejtë e kthen ujin mes shtresave në avull, që i shtyn ato larg. Granulat janë të lehta dhe mbajnë ujë."),
            ("Cila është diferenca mes Gradës 2 dhe Gradës 3?", "Grada 2: 1–2.8 mm. Grada 3: 2–5 mm. Emrat e gradave nuk janë milimetra, ndaj kërkoni granulometrinë e matur dhe provoni një mostër."),
            ("Ku prodhohet?", "Në fabrikën e Agrekal Balkan (A.E.I shpk) në Rrugën Pushimi i Shoferit, Fier-Shegan, pranë Lushnjës, Shqipëri."),
-           ("Si të marr ofertë ose mostër?", "Na shkruani në WhatsApp ose Viber, ose telefononi +355 68 20 78 005. Shënoni vëllimin (m³) dhe vendin e dorëzimit.")],
+           ("Si të marr ofertë ose mostër?", "Telefononi +355 68 20 78 005 ose shkruani te aeishpk2003@yahoo.com. Shënoni vëllimin (m³) dhe vendin e dorëzimit.")],
     "en": [("What is expanded vermiculite?", "A naturally layered mineral. Rapid heating turns the water between its layers into vapour, which forces them apart. The granules are light and hold water."),
            ("What is the difference between Grade 2 and Grade 3?", "Grade 2: 1–2.8 mm. Grade 3: 2–5 mm. Grade names are not millimetre sizes, so ask for the measured grading and test a sample."),
            ("Where is it produced?", "At the Agrekal Balkan (A.E.I shpk) plant on Rruga Pushimi i Shoferit, Fier-Shegan, near Lushnje, Albania."),
-           ("How do I get a quote or a sample?", "Message us on WhatsApp or Viber, or call +355 68 20 78 005. Include the volume (m³) and the delivery place.")],
+           ("How do I get a quote or a sample?", "Call +355 68 20 78 005 or email aeishpk2003@yahoo.com. Include the volume (m³) and the delivery place.")],
 }
 
 def jsonld(lang):
@@ -102,33 +102,17 @@ for lang, out, root in (("sq", "index.html", ""), ("en", "en/index.html", "../")
     assert "{{" not in h, re.findall(r"\{\{[^}]*\}\}", h)[:5]
     write(out, h)
 
-# design option "pro" (preview only, always noindex): /b/ and /b/en/
-for _src, _dir in (("template-pro.html", "b"), ("template-c.html", "c")):
-    PRO = os.path.join(ROOT, "src", _src)
-    if not os.path.exists(PRO):
-        continue
-    TPRO = open(PRO, encoding="utf-8").read()
-    for lang, out, root, sq, en in (("sq", _dir + "/index.html", "../", "./", "en/"), ("en", _dir + "/en/index.html", "../../", "../", "./")):
-        h = TPRO.replace("{{HEAD}}", head(lang)).replace("{{ROBOTS}}", '<meta name="robots" content="noindex, nofollow">')
-        h = pick_lang(h, lang)
-        h = (h.replace("{{LANG}}", lang).replace("{{ROOT}}", root).replace("{{SQ_URL}}", sq).replace("{{EN_URL}}", en)
-              .replace("{{CUR_SQ}}", 'aria-current="page"' if lang == "sq" else "")
-              .replace("{{CUR_EN}}", 'aria-current="page"' if lang == "en" else "")
-              .replace("{{PRIV}}", "privatesia/" if lang == "sq" else "en/privacy/"))
-        assert "{{" not in h, re.findall(r"\{\{[^}]*\}\}", h)[:5]
-        write(out, h)
-
 # privacy pages (short, factual)
 PRIV = {
  "sq": ("Privatësia", "Kthehu te faqja", "", [
    "Kjo faqe nuk vendos cookies të veta dhe nuk përdor analitikë ose reklama. Shkronjat ngarkohen nga vetë faqja.",
-   "Kur shtypni WhatsApp, Viber, telefon ose email, hapet aplikacioni përkatës dhe mesazhi juaj shkon te ai shërbim.",
+   "Kur shtypni telefon ose email, hapet aplikacioni përkatës dhe mesazhi juaj shkon te ai shërbim.",
    "Faqja shfaq një hartë Google. Kur ajo ngarkohet, Google merr vizitën tuaj.",
    "Formulari nuk dërgon asgjë vetë: ai hap emailin tuaj me tekstin e kërkesës.",
    "Përgjegjës: A.E.I shpk (Agrekal Balkan), Fier-Shegan, Shqipëri · aeishpk2003@yahoo.com · +355 68 20 78 005."]),
  "en": ("Privacy", "Back to the site", "../../", [
    "This site sets no cookies of its own and uses no analytics or ads. Fonts are served by the site itself.",
-   "When you tap WhatsApp, Viber, phone or email, that app opens and your message goes to that service.",
+   "When you tap phone or email, that app opens and your message goes to that service.",
    "The page shows a Google map. When it loads, Google receives your visit.",
    "The form sends nothing by itself: it opens your email app with your request.",
    "Controller: A.E.I shpk (Agrekal Balkan), Fier-Shegan, Albania · aeishpk2003@yahoo.com · +355 68 20 78 005."]),
@@ -146,7 +130,8 @@ for lang, out in (("sq", "privatesia/index.html"), ("en", "en/privacy/index.html
 write("404.html", f"""<!doctype html><html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>404 | Agrekal Balkan</title><style>body{{font:18px/1.6 system-ui,sans-serif;background:#F2F4EC;color:#141B16;display:grid;place-items:center;min-height:90vh;margin:0;padding:20px;text-align:center}}a{{color:#067A5C;font-weight:600}}</style></head>
 <body><main><h1>404</h1><p>Faqja nuk u gjet. · Page not found.</p><p><a href="{BASE}/">Agrekal Balkan</a></p></main></body></html>""")
-write("a/index.html", f"""<!doctype html><html lang="sq"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="{BASE}/"><title>Agrekal Balkan</title></head><body><a href="../">Agrekal Balkan</a></body></html>""")
+for _old, _up in (("a/index.html", "../"), ("b/index.html", "../"), ("b/en/index.html", "../../en/"), ("c/index.html", "../"), ("c/en/index.html", "../../en/")):
+    write(_old, f"""<!doctype html><html lang="sq"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={_up}"><link rel="canonical" href="{BASE}/"><title>Agrekal Balkan</title></head><body><a href="{_up}">Agrekal Balkan</a></body></html>""")
 write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url><loc>{BASE}/</loc><xhtml:link rel="alternate" hreflang="sq" href="{BASE}/"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}/en/"/></url>
@@ -163,7 +148,7 @@ write("llms.txt", f"""# Agrekal Balkan
 - Uses: nursery and growing-media mixes, seed covering and rooting blends; protective packaging and industrial carriers; lightweight plasters and screeds (not a replacement for structural concrete).
 - Grade names are not millimetre sizes; buyers should ask for the measured grading and test a sample.
 - Address: Rruga Pushimi i Shoferit, Fier-Shegan, Fier county, Albania.
-- Contact: +355 68 20 78 005 (phone, WhatsApp, Viber), {EMAIL}. Languages: Albanian, English.
+- Contact: +355 68 20 78 005 (phone), {EMAIL}. Languages: Albanian, English.
 
 ## Pages
 - [Albanian / Shqip]({BASE}/)
