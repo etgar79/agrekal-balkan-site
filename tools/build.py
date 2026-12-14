@@ -102,6 +102,20 @@ for lang, out, root in (("sq", "index.html", ""), ("en", "en/index.html", "../")
     assert "{{" not in h, re.findall(r"\{\{[^}]*\}\}", h)[:5]
     write(out, h)
 
+# design option "pro" (preview only, always noindex): /b/ and /b/en/
+PRO = os.path.join(ROOT, "src", "template-pro.html")
+if os.path.exists(PRO):
+    TPRO = open(PRO, encoding="utf-8").read()
+    for lang, out, root, sq, en in (("sq", "b/index.html", "../", "./", "en/"), ("en", "b/en/index.html", "../../", "../", "./")):
+        h = TPRO.replace("{{HEAD}}", head(lang)).replace("{{ROBOTS}}", '<meta name="robots" content="noindex, nofollow">')
+        h = pick_lang(h, lang)
+        h = (h.replace("{{LANG}}", lang).replace("{{ROOT}}", root).replace("{{SQ_URL}}", sq).replace("{{EN_URL}}", en)
+              .replace("{{CUR_SQ}}", 'aria-current="page"' if lang == "sq" else "")
+              .replace("{{CUR_EN}}", 'aria-current="page"' if lang == "en" else "")
+              .replace("{{PRIV}}", "privatesia/" if lang == "sq" else "en/privacy/"))
+        assert "{{" not in h, re.findall(r"\{\{[^}]*\}\}", h)[:5]
+        write(out, h)
+
 # privacy pages (short, factual)
 PRIV = {
  "sq": ("Privatësia", "Kthehu te faqja", "", [
