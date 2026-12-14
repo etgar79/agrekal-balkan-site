@@ -25,6 +25,20 @@
 .skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--foreground);color:var(--background);padding:10px 16px;border-radius:10px}.skip:focus{left:12px}
 .lang a{display:grid;place-items:center;min-height:36px;min-width:44px;border-radius:9999px;font:600 14px Inter;text-decoration:none}
 .lang a[aria-current]{background:var(--foreground);color:var(--background)}
+.gal{padding-bottom:56px}
+.gal-head{display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;align-items:center;margin-bottom:28px}
+.gal-head p{color:var(--muted);max-width:30em;margin-top:10px;font-size:18px}
+.handclip{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--secondary)}
+.handclip video{width:100%;height:100%;object-fit:cover;display:block}
+.strip{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
+.track{display:flex;gap:14px;width:max-content;animation:slide 90s linear infinite}
+.track .dup{display:flex;gap:14px}
+.strip:hover .track,.strip:focus .track{animation-play-state:paused}
+.track img{height:240px;width:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}
+@keyframes slide{to{transform:translateX(calc(-50% - 7px))}}
+@media (max-width:760px){.gal-head{grid-template-columns:1fr}.track img{height:180px}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.strip{overflow-x:auto}.track .dup{display:none}}
 .faq details{border-top:1.5px solid var(--border);padding:18px 0}.faq details:last-of-type{border-bottom:1.5px solid var(--border)}
 .faq summary{cursor:pointer;font:700 20px/1.3 Archivo,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}.faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--gold-text);flex:none}.faq details[open] summary::after{content:"\2013"}
@@ -224,6 +238,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
 </div></section>
 
+<section class="sec gal" id="field" aria-labelledby="gah"><div class="wrap gal-head">
+  <figure class="handclip"><video id="handv" src="../img/hand.mp4" poster="../img/hand.webp" muted loop playsinline preload="none" width="400" height="300" aria-label="A hand holding expanded vermiculite"></video></figure>
+  <div><h2 id="gah">In the nursery</h2>
+  <p>Light granules that hold water and let roots breathe. This is how it looks in real seed trays.</p></div>
+</div>
+<div class="strip" tabindex="0" aria-label="Photos from nurseries"><div class="track"><img src="../img/seedlings-1.webp" width="400" height="300" loading="lazy" decoding="async" alt="Pepper seedlings in a tray topped with vermiculite"><img src="../img/lettuce-top.webp" width="400" height="300" loading="lazy" decoding="async" alt="Lettuce seedlings in a foam tray, seen from above"><img src="../img/seedlings-red-1.webp" width="400" height="300" loading="lazy" decoding="async" alt="Red amaranth seedlings in vermiculite"><img src="../img/onion-grass.webp" width="400" height="300" loading="lazy" decoding="async" alt="Onion seedlings grown in trays"><img src="../img/tray-filled.webp" width="400" height="300" loading="lazy" decoding="async" alt="Seed trays filled and covered with vermiculite"><img src="../img/beet.webp" width="400" height="300" loading="lazy" decoding="async" alt="Beet seedlings in a greenhouse"><img src="../img/granules-coarse.webp" width="400" height="300" loading="lazy" decoding="async" alt="Expanded vermiculite granules up close"><img src="../img/tomato.webp" width="400" height="300" loading="lazy" decoding="async" alt="Tomato seedlings emerging in trays"><img src="../img/lettuce.webp" width="400" height="300" loading="lazy" decoding="async" alt="Rows of lettuce seedlings"><img src="../img/seedlings-red-2.webp" width="400" height="300" loading="lazy" decoding="async" alt="Amaranth seedlings in plug trays"><img src="../img/onion.webp" width="400" height="300" loading="lazy" decoding="async" alt="Onion seedlings in white plug trays"><img src="../img/two-grades.webp" width="400" height="300" loading="lazy" decoding="async" alt="Two particle sizes of expanded vermiculite side by side"><img src="../img/sprouts.webp" width="400" height="300" loading="lazy" decoding="async" alt="Seeds sprouting through a vermiculite cover"><img src="../img/closeup.webp" width="400" height="300" loading="lazy" decoding="async" alt="Coarse vermiculite over substrate in plug trays"><span aria-hidden="true" class="dup"><img src="../img/seedlings-1.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="../img/lettuce-top.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="../img/seedlings-red-1.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="../img/onion-grass.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="../img/tray-filled.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="../img/beet.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="../img/granules-coarse.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="../img/tomato.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="../img/lettuce.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="../img/seedlings-red-2.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="../img/onion.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="../img/two-grades.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="../img/sprouts.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="../img/closeup.webp" width="400" height="300" loading="lazy" decoding="async" alt=""></span></div></div>
+</section>
+
 <section class="sec" id="grades" aria-labelledby="gh"><div class="wrap">
   <h2 id="gh">Two grades. Pick by particle size.</h2>
   <p class="intro">Grade names are not millimetre sizes. Ask for the measured grading and test a sample in your own mix.</p>
@@ -299,6 +321,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <footer><div class="wrap"><span>© Agrekal Balkan · A.E.I shpk · Fier-Shegan, Albania</span>Part of the Agrekal group<a href="../en/privacy/">Privacy</a></div></footer>
 <nav class="bar" aria-label="Quick actions"><a href="tel:+355682078005">☎ Call</a><a href="https://wa.me/355682078005">WhatsApp</a><a href="viber://chat?number=%2B355682078005">Viber</a><a class="q" href="#contact">Quote</a></nav>
 <script>
+(function(){var v=document.getElementById('handv');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){v.preload='auto';v.play().catch(function(){})}else v.pause()})},{threshold:.4}).observe(v)})();
 document.getElementById('loadmap').onclick=function(){var m=document.getElementById('map');m.innerHTML='<iframe title="Map of the Agrekal Balkan plant" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=A.E.I%20shpk%2C%20Fier%20Shegan%2C%20Albania&output=embed"></iframe>'};
 document.getElementById('rq').onsubmit=function(e){e.preventDefault();var f=new FormData(this);if(!f.get('name')){this.elements.name.focus();return}
 var L=["Request: "+f.get('t'),"Name: "+f.get('name'),"Company: "+f.get('company'),"Grade: "+f.get('grade'),"Volume (m³): "+f.get('volume'),"Delivery place: "+f.get('place'),"",f.get('msg')];
