@@ -103,10 +103,12 @@ for lang, out, root in (("sq", "index.html", ""), ("en", "en/index.html", "../")
     write(out, h)
 
 # design option "pro" (preview only, always noindex): /b/ and /b/en/
-PRO = os.path.join(ROOT, "src", "template-pro.html")
-if os.path.exists(PRO):
+for _src, _dir in (("template-pro.html", "b"), ("template-c.html", "c")):
+    PRO = os.path.join(ROOT, "src", _src)
+    if not os.path.exists(PRO):
+        continue
     TPRO = open(PRO, encoding="utf-8").read()
-    for lang, out, root, sq, en in (("sq", "b/index.html", "../", "./", "en/"), ("en", "b/en/index.html", "../../", "../", "./")):
+    for lang, out, root, sq, en in (("sq", _dir + "/index.html", "../", "./", "en/"), ("en", _dir + "/en/index.html", "../../", "../", "./")):
         h = TPRO.replace("{{HEAD}}", head(lang)).replace("{{ROBOTS}}", '<meta name="robots" content="noindex, nofollow">')
         h = pick_lang(h, lang)
         h = (h.replace("{{LANG}}", lang).replace("{{ROOT}}", root).replace("{{SQ_URL}}", sq).replace("{{EN_URL}}", en)
