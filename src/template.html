@@ -153,7 +153,7 @@ header .end{display:flex;align-items:center;gap:14px;justify-self:end;margin-inl
 .call:hover{background:var(--teal);color:#fff}
 .hero{position:relative;padding:0;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
 .hero picture,.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(20 14 8/.08) 20%,rgb(20 14 8/.78))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(20 14 8/.45),rgb(20 14 8/0) 70%),linear-gradient(180deg,rgb(20 14 8/.12) 10%,rgb(20 14 8/.5) 50%,rgb(20 14 8/.85))}
 .hero .wrap{position:relative;z-index:1;display:block;padding-block:80px 72px;width:100%}
 .hero h1{text-shadow:0 2px 24px rgb(0 0 0/.35);color:#fff;font-size:clamp(42px,6.4vw,88px);font-weight:500;line-height:1.02;max-width:11em}
 .hero .lead{color:rgb(255 255 255/.92);font-family:Newsreader,Georgia,serif;font-size:clamp(20px,2.2vw,28px);margin:14px 0 30px;max-width:24em}
@@ -171,6 +171,10 @@ header .end{display:flex;align-items:center;gap:14px;justify-self:end;margin-inl
 .facts{margin-top:80px}
 @media (max-width:960px){header .wrap{display:flex}header .end{margin-inline-start:auto}nav.links{background:none;border:0;padding:0 0 6px}}
 @media (max-width:860px){.handrow .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.handrow{padding-top:48px}.seal{width:92px;height:92px;bottom:auto;top:20px;right:16px}.seal text{font-size:9.5px}.seal img{width:32px;height:32px}.hero{min-height:78vh}.hero .wrap{padding-block:60px 40px}.facts{margin-top:48px}}
+.hero .hs2{opacity:0;transition:opacity 1.4s ease}.hero .hs2.on{opacity:1}
+.hsp{position:absolute;z-index:2;right:16px;bottom:16px;font:600 13px Inter,system-ui,sans-serif;color:#fff;background:rgb(20 14 8/.45);border:1px solid rgb(255 255 255/.45);border-radius:999px;padding:7px 14px;cursor:pointer;backdrop-filter:blur(4px)}
+@media (max-width:700px){.hsp{right:auto;left:16px;bottom:auto;top:16px}}
+.hsp:hover{background:rgb(20 14 8/.7)}.hsp:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.seal svg{animation:none}}
 </style>
 </head>
@@ -183,8 +187,10 @@ header .end{display:flex;align-items:center;gap:14px;justify-self:end;margin-inl
   <a class="call" href="tel:+355682078005" aria-label="{{T:Call +355 68 20 78 005|Telefononi +355 68 20 78 005}}"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>+355 68 20 78 005</span></a></div>
 </div></header>
 <main id="main">
-<section class="hero" aria-labelledby="h1">
+<section class="hero" aria-labelledby="h1" data-root="{{ROOT}}">
   <picture><source media="(max-width:700px)" srcset="{{ROOT}}img/hero-tall.webp"><img class="bg" src="{{ROOT}}img/hero-wide.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="{{T:Beet seedlings growing in a nursery tray|Fidanë panxhari që rriten në tabaka fidanishteje}}"></picture>
+  <img class="bg hs2" id="hs2" alt="" aria-hidden="true" width="1600" height="900" decoding="async">
+  <button class="hsp" id="hsp" type="button" aria-pressed="false"><span class="en">Pause photos</span><span class="sq">Ndalo fotot</span></button>
   <div class="wrap">
     <h1 id="h1">{{T:Expanded vermiculite, made in Albania|Vermikulit i zgjeruar, prodhuar në Shqipëri}}</h1>
     <p class="lead">{{T:So your seedlings get water and air in every cell.|Që fidanët tuaj të kenë ujë dhe ajër në çdo qelizë.}}</p>
@@ -279,6 +285,16 @@ header .end{display:flex;align-items:center;gap:14px;justify-self:end;margin-inl
 <script>
 
 (function(){var i=document.getElementById('handi'),b=document.getElementById('pausev');if(!i||!b)return;var a=i.getAttribute('src'),s=a.replace(/hand-anim\.webp.*/,'hand.webp');b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);i.src=on?s:a}})();
+(function(){var s=document.querySelector('.hero[data-root]'),b=document.getElementById('hs2'),p=document.getElementById('hsp');if(!s||!b||!p)return;
+var R=s.getAttribute('data-root')+'img/',N=['beet','red','lettuce','rows','leaves','sprouts'],tall=matchMedia('(max-width:700px)').matches,
+f=function(n){return R+(n==='beet'?(tall?'hero-tall':'hero-wide'):'hero-'+n+(tall?'-t':'-w'))+'.webp'},
+a=s.querySelector('picture img'),cur=0,paused=false,t,
+nx=function(){var i;do{i=Math.floor(Math.random()*N.length)}while(i===cur);return i},
+show=function(i,instant){var u=f(N[i]),im=new Image();im.onload=function(){if(b.classList.contains('on')){var src=s.querySelector('picture source');if(src)src.srcset=b.src;a.src=b.src}
+b.style.transition='none';b.classList.remove('on');b.src=u;void b.offsetWidth;b.style.transition=instant?'none':'';b.classList.add('on');cur=i};im.src=u},
+loop=function(){clearInterval(t);t=setInterval(function(){if(!paused&&!document.hidden)show(nx())},6500)};
+show(nx(),true);loop();
+var en=document.documentElement.lang==='en';p.onclick=function(){paused=!paused;p.setAttribute('aria-pressed',paused);p.textContent=paused?(en?'Play photos':'Luaj fotot'):(en?'Pause photos':'Ndalo fotot')}})();
 var rq=document.getElementById('rq');if(rq)rq.onsubmit=function(e){e.preventDefault();var f=new FormData(this);if(!f.get('name')){this.elements.name.focus();return}
 var L=["{{T:Request|Kërkesa}}: "+f.get('t'),"{{T:Name|Emri}}: "+f.get('name'),"{{T:Company|Kompania}}: "+f.get('company'),"Grade: "+f.get('grade'),"{{T:Volume|Vëllimi}} (m³): "+f.get('volume'),"{{T:Delivery place|Vendi i dorëzimit}}: "+f.get('place'),"",f.get('msg')];
 location.href='mailto:aeishpk2003@yahoo.com?subject='+encodeURIComponent('Agrekal Balkan · '+f.get('t')+' · '+f.get('name'))+'&body='+encodeURIComponent(L.join(String.fromCharCode(10)));document.getElementById('sent').style.display='block'};
