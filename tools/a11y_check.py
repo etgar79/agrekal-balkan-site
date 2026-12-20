@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 BASE = sys.argv[1].rstrip("/")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AXE = open(r"C:/dev/agrikal-site/node_modules/axe-core/axe.min.js", encoding="utf-8").read()
-pages = ["/", "/en/", "/privatesia/", "/en/privacy/"]
+pages = ["/", "/en/", "/privatesia/", "/en/privacy/", "/produkte/grada-2/", "/en/products/grade-3/"]
 host = urllib.parse.urlparse(BASE).netloc
 viol, external, hscroll, skipfail = {}, set(), [], []
 with sync_playwright() as p:

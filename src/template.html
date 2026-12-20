@@ -111,6 +111,30 @@ footer a{color:var(--dark-fg)}
 @media (max-width:760px){.wa{display:inline-flex}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pimg{display:block;background:#fff}.pimg img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .5s var(--ease,ease)}
+.prod:hover .pimg img{transform:scale(1.03)}
+.pbody{padding:22px 24px 26px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pbody h3{font-size:28px}.pbody h3 a{text-decoration:none}
+.pmm{font-weight:600;color:var(--teal)}
+.pbody p{color:var(--muted)}.pbody .pmm{color:var(--teal)}
+.pbody .btn{margin-top:12px;align-self:flex-start}
+@media (max-width:700px){.prods{grid-template-columns:minmax(0,1fr)}}
+.crumbs{font-size:14px;color:var(--muted);padding:22px 0 0}.crumbs a{color:var(--muted)}
+.pp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:start;padding:28px 0 72px}
+.pp .pic{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.pp .pic img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover}
+.pp h1{font-size:clamp(36px,4.4vw,54px);line-height:1.05}
+.pp .size{font:500 26px Newsreader,Georgia,serif;color:var(--teal);margin:10px 0 18px}
+.pp p{color:var(--muted);margin-bottom:12px;max-width:34em}
+.pp dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:20px 0 26px;padding:18px 0;border-block:1px solid var(--line)}
+.pp dt{font-weight:600}.pp dd{margin:0;color:var(--muted)}
+.pp .acts{gap:10px}
+.pp .acts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.btn.line2{border:1.5px solid var(--line);background:#fff;color:var(--text)}.btn.line2:hover{border-color:var(--brown)}
+.back{font-weight:600;color:var(--teal)}.links2{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px}
+@media (max-width:860px){.pp{grid-template-columns:minmax(0,1fr);gap:24px}}
 /* C: photo-led, serif */
 h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.01em}
 .sec h2{font-weight:500;font-size:clamp(34px,4vw,50px)}
@@ -153,8 +177,8 @@ header .end{display:flex;align-items:center;gap:14px;justify-self:end;margin-inl
 <body>
 <a class="skip" href="#main">{{T:Skip to content|Kalo te përmbajtja}}</a>
 <header><div class="wrap">
-  <a class="mark" href="#main"><img src="{{ROOT}}img/logo.webp" width="202" height="58" alt="Agrekal Balkan"></a>
-  <nav class="links" aria-label="{{T:Main|Kryesore}}"><a href="#grades">{{T:Products|Produktet}}</a><a href="#field">{{T:Gallery|Galeria}}</a><a href="#uses">{{T:Applications|Përdorimet}}</a><a href="#plant">{{T:Plant|Fabrika}}</a><a href="#faq">{{T:FAQ|Pyetje}}</a><a href="#contact">{{T:Contact|Kontakt}}</a></nav>
+  <a class="mark" href="{{HOME}}#main"><img src="{{ROOT}}img/logo.webp" width="202" height="58" alt="Agrekal Balkan"></a>
+  <nav class="links" aria-label="{{T:Main|Kryesore}}"><a href="{{HOME}}#grades">{{T:Products|Produktet}}</a><a href="{{HOME}}#field">{{T:Gallery|Galeria}}</a><a href="{{HOME}}#uses">{{T:Applications|Përdorimet}}</a><a href="{{HOME}}#plant">{{T:Plant|Fabrika}}</a><a href="{{HOME}}#faq">{{T:FAQ|Pyetje}}</a><a href="{{HOME}}#contact">{{T:Contact|Kontakt}}</a></nav>
   <div class="end"><nav class="lang" aria-label="{{T:Language|Gjuha}}"><a href="{{SQ_URL}}" hreflang="sq" lang="sq" {{CUR_SQ}}>SQ</a><a href="{{EN_URL}}" hreflang="en" lang="en" {{CUR_EN}}>EN</a></nav>
   <a class="call" href="tel:+355682078005" aria-label="{{T:Call +355 68 20 78 005|Telefononi +355 68 20 78 005}}"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>+355 68 20 78 005</span></a></div>
 </div></header>
@@ -164,7 +188,7 @@ header .end{display:flex;align-items:center;gap:14px;justify-self:end;margin-inl
   <div class="wrap">
     <h1 id="h1">{{T:Expanded vermiculite, made in Albania|Vermikulit i zgjeruar, prodhuar në Shqipëri}}</h1>
     <p class="lead">{{T:So your seedlings get water and air in every cell.|Që fidanët tuaj të kenë ujë dhe ajër në çdo qelizë.}}</p>
-    <div class="acts"><a class="btn go" href="#contact">{{T:Request a quote|Kërko ofertë}}</a><a class="btn ghost" href="#grades">{{T:See the grades|Shiko gradat}}</a></div>
+    <div class="acts"><a class="btn go" href="{{HOME}}#contact">{{T:Request a quote|Kërko ofertë}}</a><a class="btn ghost" href="{{HOME}}#grades">{{T:See the grades|Shiko gradat}}</a></div>
   </div>
   <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#sc" startOffset="0">FIER-SHEGAN · SHQIPËRI · AGREKAL BALKAN ·</textPath></text></svg><img src="{{ROOT}}favicon.png" width="40" height="40" alt=""></div>
 </section>
@@ -182,12 +206,9 @@ header .end{display:flex;align-items:center;gap:14px;justify-self:end;margin-inl
 <section class="sec" id="grades" aria-labelledby="gh"><div class="wrap">
   <h2 id="gh">{{T:Products|Produktet}}</h2>
   <p class="intro">{{T:Two gradings of expanded vermiculite. Grade names are not millimetre sizes: ask for the measured grading and test a sample in your own mix.|Dy granulometri vermikuliti të zgjeruar. Emrat e gradave nuk janë milimetra: kërkoni granulometrinë e matur dhe provoni një mostër në përzierjen tuaj.}}</p>
-  <table class="spec"><thead><tr><th scope="col">{{T:Grade|Grada}}</th><th scope="col">{{T:Particle size|Madhësia e granulës}}</th><th scope="col">{{T:Typical use|Përdorimi tipik}}</th></tr></thead><tbody>
-    <tr><th scope="row">{{T:Grade|Grada}} 2</th><td class="mm">1 – 2.8 mm</td><td>{{T:The finer grading. Nurseries, packaging, light plasters.|Granulometria më e imët. Fidanishte, paketim, suva të lehta.}}</td></tr>
-    <tr><th scope="row">{{T:Grade|Grada}} 3</th><td class="mm">2 – 5 mm</td><td>{{T:The coarser grading. Nurseries, packaging, light plasters.|Granulometria më e trashë. Fidanishte, paketim, suva të lehta.}}</td></tr>
-  </tbody></table>
+  <div class="prods"><article class="prod"><a class="pimg" href="{{P2}}" tabindex="-1" aria-hidden="true"><img src="{{ROOT}}img/grade-2.webp" width="800" height="600" loading="lazy" decoding="async" alt=""></a><div class="pbody"><h3><a href="{{P2}}">{{T:Vermiculite Grade 2|Vermikulit Grada 2}}</a></h3><p class="pmm">1 – 2.8 mm</p><p>{{T:The finer grading.|Granulometria më e imët.}}</p><a class="btn go" href="{{P2}}">{{T:View product|Shiko produktin}} <span aria-hidden="true">›</span></a></div></article><article class="prod"><a class="pimg" href="{{P3}}" tabindex="-1" aria-hidden="true"><img src="{{ROOT}}img/grade-3.webp" width="800" height="600" loading="lazy" decoding="async" alt=""></a><div class="pbody"><h3><a href="{{P3}}">{{T:Vermiculite Grade 3|Vermikulit Grada 3}}</a></h3><p class="pmm">2 – 5 mm</p><p>{{T:The coarser grading.|Granulometria më e trashë.}}</p><a class="btn go" href="{{P3}}">{{T:View product|Shiko produktin}} <span aria-hidden="true">›</span></a></div></article></div>
   <p class="note">{{T:A technical sheet with the measured grading is available on request.|Fleta teknike me granulometrinë e matur jepet me kërkesë.}}</p>
-  <div class="sample"><strong>{{T:Not sure which grade? We send a sample.|Nuk jeni të sigurt për gradën? Ju dërgojmë mostër.}}</strong><a class="btn go" href="#contact">{{T:Request a sample|Kërko mostër}}</a></div>
+  <div class="sample"><strong>{{T:Not sure which grade? We send a sample.|Nuk jeni të sigurt për gradën? Ju dërgojmë mostër.}}</strong><a class="btn go" href="{{HOME}}#contact">{{T:Request a sample|Kërko mostër}}</a></div>
 </div></section>
 <section class="sec alt" aria-labelledby="ph"><div class="wrap">
   <h2 id="ph">{{T:How it is made|Si prodhohet}}</h2>
@@ -258,7 +279,7 @@ header .end{display:flex;align-items:center;gap:14px;justify-self:end;margin-inl
 <script>
 
 (function(){var i=document.getElementById('handi'),b=document.getElementById('pausev');if(!i||!b)return;var a=i.getAttribute('src'),s=a.replace(/hand-anim\.webp.*/,'hand.webp');b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);i.src=on?s:a}})();
-document.getElementById('rq').onsubmit=function(e){e.preventDefault();var f=new FormData(this);if(!f.get('name')){this.elements.name.focus();return}
+var rq=document.getElementById('rq');if(rq)rq.onsubmit=function(e){e.preventDefault();var f=new FormData(this);if(!f.get('name')){this.elements.name.focus();return}
 var L=["{{T:Request|Kërkesa}}: "+f.get('t'),"{{T:Name|Emri}}: "+f.get('name'),"{{T:Company|Kompania}}: "+f.get('company'),"Grade: "+f.get('grade'),"{{T:Volume|Vëllimi}} (m³): "+f.get('volume'),"{{T:Delivery place|Vendi i dorëzimit}}: "+f.get('place'),"",f.get('msg')];
 location.href='mailto:aeishpk2003@yahoo.com?subject='+encodeURIComponent('Agrekal Balkan · '+f.get('t')+' · '+f.get('name'))+'&body='+encodeURIComponent(L.join(String.fromCharCode(10)));document.getElementById('sent').style.display='block'};
 </script>
