@@ -46,7 +46,6 @@ def jsonld(lang):
                     "addressLocality": "Fier-Shegan", "addressRegion": "Fier", "addressCountry": "AL"},
         "areaServed": "AL", "knowsLanguage": ["sq", "en"],
         "hasMap": "https://maps.app.goo.gl/Q7Q9gG6rMYpfQ6FN9",
-        "parentOrganization": {"@type": "Organization", "name": "Agrekal", "url": "https://www.agrekal.co.il/"},
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Product", "name": f"Expanded vermiculite Grade {g}",
                         "description": d, "material": "Vermiculite"}} for g, d in (("2", "Particle size 1–2.8 mm"), ("3", "Particle size 2–5 mm"))],
     }
@@ -208,7 +207,7 @@ write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 write("robots.txt", (f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n") if INDEXABLE else "User-agent: *\nDisallow: /\n")
 write("llms.txt", f"""# Agrekal Balkan
 
-> Agrekal Balkan (legal entity A.E.I shpk) produces expanded vermiculite at its plant in Fier-Shegan, near Lushnje, Albania. Part of the Agrekal group.
+> Agrekal Balkan (legal entity A.E.I shpk) produces expanded vermiculite at its plant in Fier-Shegan, near Lushnje, Albania.
 
 ## Facts
 - Product: thermally expanded vermiculite, Grade 2 (particle size 1–2.8 mm) and Grade 3 (2–5 mm).
