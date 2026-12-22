@@ -15,7 +15,7 @@ INDEXABLE = False                                          # preview: noindex + 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TPL = open(os.path.join(ROOT, "src", "template.html"), encoding="utf-8").read()
 
-PHONE, EMAIL = "+355682078005", "aeishpk2003@yahoo.com"
+PHONE, EMAIL = "+355682078006", "aeishpk2003@yahoo.com"
 META = {
     "sq": dict(title="Vermikulit i zgjeruar, prodhuar në Shqipëri | Agrekal Balkan",
                desc="Agrekal Balkan (A.E.I shpk) prodhon vermikulit të zgjeruar Grada 2 (1–2.8 mm) dhe Grada 3 (2–5 mm) në Fier-Shegan, pranë Lushnjës. Për fidanishte, paketim dhe ndërtim të lehtë. Kërkoni ofertë ose mostër.",
@@ -28,11 +28,11 @@ FAQ = {  # same facts as the visible FAQ (keep in sync with src/template.html)
     "sq": [("Çfarë është vermikuliti i zgjeruar?", "Një mineral natyror me shtresa. Ngrohja e shpejtë e kthen ujin mes shtresave në avull, që i shtyn ato larg. Granulat janë të lehta dhe mbajnë ujë."),
            ("Cila është diferenca mes Gradës 2 dhe Gradës 3?", "Grada 2: 1–2.8 mm. Grada 3: 2–5 mm. Emrat e gradave nuk janë milimetra, ndaj kërkoni granulometrinë e matur dhe provoni një mostër."),
            ("Ku prodhohet?", "Në fabrikën e Agrekal Balkan (A.E.I shpk) në Rrugën Pushimi i Shoferit, Fier-Shegan, pranë Lushnjës, Shqipëri."),
-           ("Si të marr ofertë ose mostër?", "Telefononi +355 68 20 78 005 ose shkruani te aeishpk2003@yahoo.com. Shënoni vëllimin (m³) dhe vendin e dorëzimit.")],
+           ("Si të marr ofertë ose mostër?", "Telefononi +355 68 20 78 006 ose shkruani te aeishpk2003@yahoo.com. Shënoni vëllimin (m³) dhe vendin e dorëzimit.")],
     "en": [("What is expanded vermiculite?", "A naturally layered mineral. Rapid heating turns the water between its layers into vapour, which forces them apart. The granules are light and hold water."),
            ("What is the difference between Grade 2 and Grade 3?", "Grade 2: 1–2.8 mm. Grade 3: 2–5 mm. Grade names are not millimetre sizes, so ask for the measured grading and test a sample."),
            ("Where is it produced?", "At the Agrekal Balkan (A.E.I shpk) plant on Rruga Pushimi i Shoferit, Fier-Shegan, near Lushnje, Albania."),
-           ("How do I get a quote or a sample?", "Call +355 68 20 78 005 or email aeishpk2003@yahoo.com. Include the volume (m³) and the delivery place.")],
+           ("How do I get a quote or a sample?", "Call +355 68 20 78 006 or email aeishpk2003@yahoo.com. Include the volume (m³) and the delivery place.")],
 }
 
 def jsonld(lang):
@@ -153,7 +153,7 @@ for lang in ("sq", "en"):
     {"".join(f"<p>{x}</p>" for x in DESC[lang])}
     <dl><dt>{t['size']}</dt><dd>{mm_disp}</dd><dt>{t['mat']}</dt><dd>{t['matv']}</dd><dt>{t['made']}</dt><dd>{t['madev']}</dd></dl>
     <div class="acts"><a class="btn go" href="{homerel}#contact">{t['quote']}</a><a class="btn line2" href="{homerel}#contact">{t['sample']}</a></div>
-    <div class="acts2"><a class="btn line2" href="tel:+355682078005">{t['call']}: +355 68 20 78 005</a><a class="btn line2" href="mailto:{EMAIL}?subject={subj.replace(' ', '%20')}">Email</a><a class="btn line2" href="{root}guide.pdf" type="application/pdf">{t['guide']}</a></div>
+    <div class="acts2"><a class="btn line2" href="tel:+355682078006">{t['call']}: +355 68 20 78 006</a><a class="btn line2" href="mailto:{EMAIL}?subject={subj.replace(' ', '%20')}">Email</a><a class="btn line2" href="{root}guide.pdf" type="application/pdf">{t['guide']}</a></div>
     <p class="links2"><a class="back" href="{homerel}#grades">‹ {t['back']}</a><a class="back" href="../{PRODPATH[lang][o].split('/')[1]}/">{t['other'].format(o=o)}</a></p>
   </div>
 </article></div></main>"""
@@ -175,13 +175,13 @@ PRIV = {
    "Kur shtypni telefon ose email, hapet aplikacioni përkatës dhe mesazhi juaj shkon te ai shërbim.",
    "Faqja shfaq një hartë Google. Kur ajo ngarkohet, Google merr vizitën tuaj.",
    "Formulari nuk dërgon asgjë vetë: ai hap emailin tuaj me tekstin e kërkesës.",
-   "Përgjegjës: A.E.I shpk (Agrekal Balkan), Fier-Shegan, Shqipëri · aeishpk2003@yahoo.com · +355 68 20 78 005."]),
+   "Përgjegjës: A.E.I shpk (Agrekal Balkan), Fier-Shegan, Shqipëri · aeishpk2003@yahoo.com · +355 68 20 78 006."]),
  "en": ("Privacy", "Back to the site", "../../", [
    "This site sets no cookies of its own and uses no analytics or ads. Fonts are served by the site itself.",
    "When you tap phone or email, that app opens and your message goes to that service.",
    "The page shows a Google map. When it loads, Google receives your visit.",
    "The form sends nothing by itself: it opens your email app with your request.",
-   "Controller: A.E.I shpk (Agrekal Balkan), Fier-Shegan, Albania · aeishpk2003@yahoo.com · +355 68 20 78 005."]),
+   "Controller: A.E.I shpk (Agrekal Balkan), Fier-Shegan, Albania · aeishpk2003@yahoo.com · +355 68 20 78 006."]),
 }
 for lang, out in (("sq", "privatesia/index.html"), ("en", "en/privacy/index.html")):
     title, back, root, paras = PRIV[lang]
@@ -215,7 +215,7 @@ write("llms.txt", f"""# Agrekal Balkan
 - Uses: nursery and growing-media mixes, seed covering and rooting blends; protective packaging and industrial carriers; lightweight plasters and screeds (not a replacement for structural concrete).
 - Grade names are not millimetre sizes; buyers should ask for the measured grading and test a sample.
 - Address: Rruga Pushimi i Shoferit, Fier-Shegan, Fier county, Albania.
-- Contact: +355 68 20 78 005 (phone), {EMAIL}. Languages: Albanian, English.
+- Contact: +355 68 20 78 006 (phone), {EMAIL}. Languages: Albanian, English.
 
 ## Pages
 - [Albanian / Shqip]({BASE}/)
