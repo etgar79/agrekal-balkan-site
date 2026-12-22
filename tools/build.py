@@ -9,7 +9,7 @@ LAUNCH: when the real domain is live, set BASE to it and INDEXABLE = True, rebui
 """
 import json, os, re
 
-BASE = "https://etgar79.github.io/agrekal-balkan-site"   # no trailing slash
+BASE = "https://agrekalbalkan.al"   # no trailing slash
 INDEXABLE = False                                          # preview: noindex + robots Disallow
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
